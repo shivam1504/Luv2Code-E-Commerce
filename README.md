@@ -222,5 +222,3 @@ npm start -- --configuration=qa
 ✔ Security Integrated  
 ✔ Payment System Integrated  
 ✔ Production-ready Architecture
-
----

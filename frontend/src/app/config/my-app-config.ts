@@ -1,8 +1,9 @@
 export default {
-    oidc : {
-        clientId : '0oain2wx2cPy8nwqe5d7',
-        issuer : 'https://dev-39876493.okta.com/oauth2/default',
-        redirectUri : 'https://localhost:4200/login/callback',
-        scopes : ['openid','profile','email']
-    }
-}
+  oidc: {
+    clientId: '0oa13in4heqGe5LhH698',
+    issuer: 'https://integrator-6927297.okta.com/oauth2/default',
+    redirectUri: 'https://localhost:4200/login/callback',
+    scopes: ['openid', 'profile', 'email'],
+    pkce: true,
+  },
+};

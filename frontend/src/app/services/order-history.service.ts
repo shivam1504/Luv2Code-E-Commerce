@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class OrderHistoryService {
-  private orderUrl = environment.luv2shopApiUrl + '/orders';
+  private orderUrl = environment.apiUrl + '/orders';
 
   constructor(private httpClient : HttpClient) { }
 

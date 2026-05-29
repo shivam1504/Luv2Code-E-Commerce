@@ -9,8 +9,8 @@ import { PaymentInfo } from '../common/payment-info';
   providedIn: 'root'
 })
 export class CheckoutService {
-  private purchaseUrl = environment.luv2shopApiUrl + '/checkout/purchase';
-  private paymentIntentUrl = environment.luv2shopApiUrl + '/checkout/payment-intent';
+  private purchaseUrl = environment.apiUrl + '/checkout/purchase';
+  private paymentIntentUrl = environment.apiUrl + '/checkout/payment-intent';
 
   constructor(private httpClient : HttpClient) { }
 

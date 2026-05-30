@@ -1,4 +1,4 @@
-# 🛒 Luv2Code E-Commerce Application
+# 🛒 E-Commerce Application
 
 A full-stack **E-Commerce Shopping Cart application** built using **Spring Boot (backend)** and **Angular (frontend)** with enterprise-level features like security, payment processing, and cloud-ready architecture.
 

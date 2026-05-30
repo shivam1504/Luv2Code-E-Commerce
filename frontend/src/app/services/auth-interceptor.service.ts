@@ -18,7 +18,7 @@ export class AuthInterceptorService implements HttpInterceptor {
   }
 
   private async handleAccess(request: HttpRequest<any>, next: HttpHandler): Promise<HttpEvent<any>> {
-      const theEndpoint = environment.luv2shopApiUrl + '/orders';
+      const theEndpoint = environment.apiUrl + '/orders';
       const securedEndPoints = [theEndpoint];
 
       if(securedEndPoints.some(url => request.urlWithParams.includes(url))){

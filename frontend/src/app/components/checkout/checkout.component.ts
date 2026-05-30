@@ -10,8 +10,8 @@ import { Purchase } from 'src/app/common/purchase';
 import { State } from 'src/app/common/state';
 import { CartService } from 'src/app/services/cart.service';
 import { CheckoutService } from 'src/app/services/checkout.service';
-import { Luv2ShopFormService } from 'src/app/services/luv2-shop-form.service';
-import { Luv2ShopValidators } from 'src/app/validators/luv2-shop-validators';
+import { EcommerceFormService } from 'src/app/services/ecommerce-form.service';
+import { EcommerceValidators } from 'src/app/validators/ecommerce-validators';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -39,7 +39,7 @@ export class CheckoutComponent implements OnInit {
 	isDisabled : boolean = false;
 
 	constructor(private formBuilder: FormBuilder,
-		private luv2ShopFormService: Luv2ShopFormService,
+		private ecommerceFormService: EcommerceFormService,
 		private cartService : CartService,
 		private checkoutService : CheckoutService,
 		private router : Router	
@@ -57,12 +57,12 @@ export class CheckoutComponent implements OnInit {
 				firstName: new FormControl('',
 					[Validators.required,
 					Validators.minLength(2),
-					Luv2ShopValidators.notOnlyWhitespace]),
+					EcommerceValidators.notOnlyWhitespace]),
 
 				lastName: new FormControl('',
 					[Validators.required,
 					Validators.minLength(2),
-					Luv2ShopValidators.notOnlyWhitespace]),
+					EcommerceValidators.notOnlyWhitespace]),
 
 				email: new FormControl(theEmail, [Validators.required,
 				Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')])
@@ -71,38 +71,38 @@ export class CheckoutComponent implements OnInit {
 				street: new FormControl('',
 					[Validators.required,
 					Validators.minLength(2),
-					Luv2ShopValidators.notOnlyWhitespace
+					EcommerceValidators.notOnlyWhitespace
 					]),
 				city: new FormControl('',
 					[Validators.required,
 					Validators.minLength(2),
-					Luv2ShopValidators.notOnlyWhitespace
+					EcommerceValidators.notOnlyWhitespace
 					]),
 				state: new FormControl('', [Validators.required]),
 				country: new FormControl('', [Validators.required]),
 				zipCode: new FormControl('',
 					[Validators.required,
 					Validators.minLength(2),
-					Luv2ShopValidators.notOnlyWhitespace
+					EcommerceValidators.notOnlyWhitespace
 					])
 			}),
 			billingAddress: this.formBuilder.group({
 				street: new FormControl('',
 					[Validators.required,
 					Validators.minLength(2),
-					Luv2ShopValidators.notOnlyWhitespace
+					EcommerceValidators.notOnlyWhitespace
 					]),
 				city: new FormControl('',
 					[Validators.required,
 					Validators.minLength(2),
-					Luv2ShopValidators.notOnlyWhitespace
+					EcommerceValidators.notOnlyWhitespace
 					]),
 				state: new FormControl('', [Validators.required]),
 				country: new FormControl('', [Validators.required]),
 				zipCode: new FormControl('',
 					[Validators.required,
 					Validators.minLength(2),
-					Luv2ShopValidators.notOnlyWhitespace
+					EcommerceValidators.notOnlyWhitespace
 					])
 			}),
 			creditCard: this.formBuilder.group({
@@ -111,7 +111,7 @@ export class CheckoutComponent implements OnInit {
 				nameOnCard: new FormControl('',
 					[Validators.required,
 					Validators.minLength(2),
-					Luv2ShopValidators.notOnlyWhitespace
+					EcommerceValidators.notOnlyWhitespace
 					]),
 				cardNumber: new FormControl('', [Validators.required,Validators.pattern('[0-9]{16}')]),
 				securityCode: new FormControl('', [Validators.required,Validators.pattern('[0-9]{3}')]),
@@ -125,21 +125,21 @@ export class CheckoutComponent implements OnInit {
 		const startMonth: number = new Date().getMonth() + 1;				//javaScript provides months from 0-11
 		console.log("startMonth :" + startMonth);
 
-		this.luv2ShopFormService.getCreditCardMonths(startMonth).subscribe(
+		this.ecommerceFormService.getCreditCardMonths(startMonth).subscribe(
 			data => {
 				console.log("Retreived credit Card months" + JSON.stringify(data));
 				this.creditCardMonths = data;
 			}
 		);
 
-		this.luv2ShopFormService.getCreditCardYears().subscribe(
+		this.ecommerceFormService.getCreditCardYears().subscribe(
 			data => {
 				console.log("Retreived credit card years" + JSON.stringify(data));
 				this.creditCardYears = data;
 			}
 		);
 		*/
-		this.luv2ShopFormService.getCountries().subscribe(
+		this.ecommerceFormService.getCountries().subscribe(
 			data => {
 				console.log("Retrieved countries : " + JSON.stringify(data));
 				this.countries = data;
@@ -338,7 +338,7 @@ export class CheckoutComponent implements OnInit {
 			startMonth = 1;
 		}
 
-		this.luv2ShopFormService.getCreditCardMonths(startMonth).subscribe(
+		this.ecommerceFormService.getCreditCardMonths(startMonth).subscribe(
 			data => {
 				console.log("Retreived credit card months:" + JSON.stringify(data));
 				this.creditCardMonths = data;
@@ -354,7 +354,7 @@ export class CheckoutComponent implements OnInit {
 		console.log(`${formGroupName} country code : ${countryCode}`);
 		console.log(`${formGroupName} country name : ${countryName}`);
 
-		this.luv2ShopFormService.getStates(countryCode).subscribe(
+		this.ecommerceFormService.getStates(countryCode).subscribe(
 			data => {
 				if (formGroupName == 'shippingAddress') {
 					this.shippingAddressStates = data;

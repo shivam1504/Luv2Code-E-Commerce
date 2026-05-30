@@ -11,8 +11,8 @@ import { environment } from 'src/environments/environment';
 })
 
 export class ProductService {
-  private baseUrl = environment.luv2shopApiUrl + "/products";
-  private categoryUrl = environment.luv2shopApiUrl + "/product-category";
+  private baseUrl = environment.apiUrl + "/products";
+  private categoryUrl = environment.apiUrl + "/product-category";
 
   constructor(private httpClient : HttpClient) { }
 
